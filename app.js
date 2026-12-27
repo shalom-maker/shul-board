@@ -288,7 +288,7 @@
       var first = !headlines.length;
       headlines = list; showNews(true);
       if (first) { $('headline').textContent = headlines[0]; newsIdx = 1; }
-    }).catch(function () { if (!headlines.length) showNews(false); });
+    }).catch(function () { if (!headlines.length) { showNews(false); setTimeout(loadNews, 60000); } });
   }
   if (B.news && B.news.enabled) {
     $('news-label').textContent = B.news.label;
