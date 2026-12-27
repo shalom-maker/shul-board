@@ -119,16 +119,10 @@
     $('candles').textContent = hm(safe(function () { return zcal(fri).getCandleLighting(); }, null), false);
     $('havdalah').textContent = hm(safe(function () { return zcal(sat).getTzaisGeonim8Point5Degrees(); }, null), true);
 
-    // ---- תפילות ----
-    var isShabbat = (dow === 6 && !night) || (dow === 5 && night);
-    var list = isShabbat ? B.prayers.shabbat : B.prayers.weekday;
-    $('prayers-title').textContent = isShabbat ? 'תפילות שבת' : 'תפילות יום חול';
-    $('prayers').innerHTML = list.map(function (p) {
+    // ---- תפילות שבת (אין מניין בימי חול) ----
+    $('prayers-title').textContent = 'תפילות שבת';
+    $('prayers').innerHTML = B.prayers.shabbat.map(function (p) {
       return '<li><span>' + esc(p.name) + '</span><b>' + esc(p.time) + '</b></li>';
-    }).join('');
-    $('prayers-alt-title').textContent = isShabbat ? 'יום חול' : 'שבת קודש';
-    $('prayers-alt').innerHTML = (isShabbat ? B.prayers.weekday : B.prayers.shabbat).map(function (p) {
-      return '<span>' + esc(p.name) + ' <b>' + esc(p.time) + '</b></span>';
     }).join('');
 
     // ---- אירועי הקהילה ----

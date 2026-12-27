@@ -65,6 +65,7 @@ h2 { font-family: var(--display); font-weight: 700; font-size: 34px; line-height
 .alt strong { color: var(--gold); font-weight: 500; }
 .bdays { flex: 1.7; }
 .bdays li { font-size: 30px; }
+.bdays li span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bdays li em { font-style: normal; font-size: 21px; color: var(--muted); margin-right: 12px; }
 .bdays li.yz em { color: var(--gold); }
 .bdays li b { white-space: nowrap; flex: none; margin-right: 16px; font-size: 27px; direction: rtl; color: var(--muted); font-weight: 400; }
@@ -129,7 +130,6 @@ footer .label { font-family: var(--display); font-weight: 700; font-size: 32px; 
       <section class="prayers">
         <h2 id="prayers-title">תפילות</h2>
         <ul class="rows" id="prayers"></ul>
-        <div class="alt"><strong id="prayers-alt-title"></strong><span id="prayers-alt" style="display:contents"></span></div>
       </section>
     </div>
 
@@ -156,7 +156,7 @@ footer .label { font-family: var(--display); font-weight: 700; font-size: 32px; 
   </footer>
 </div>
 <script src="lib/kosher-zmanim.min.js?v=4"></script>
-<script src="data.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="data.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
