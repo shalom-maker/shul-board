@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לוח בית הכנסת</title>
+<meta name="claude:search" content="Digital synagogue notice board for a wall-mounted TV, in Hebrew. Shows a live clock, the Hebrew and civil date, daily halachic times (zmanim) by the Chabad custom, Shabbat candle lighting, prayer times, upcoming community birthdays and yahrzeits, daily study and rotating announcements. Dark blue signage layout with gold accents, also called a shul zmanim display.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* לוח קיר בגוון אחד: רקע כחול-לילה, טקסט שנהב, דגש זהב. שלוש עמודות מתחת לשורת שעון */
+  --bg: #0c1c2e;
+  --panel: #13283f;
+  --line: #27425f;
+  --text: #f3ecdc;
+  --muted: #9fb2c6;
+  --gold: #e3b95a;
+  --gold-soft: rgba(227, 185, 90, .14);
+  --display: 'Frank Ruhl Libre', 'David', 'Times New Roman', serif;
+  --body: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); overflow: hidden; }
+body { color: var(--text); font-family: var(--body); cursor: none; }
+#stage { position: absolute; top: 50%; left: 50%; width: 1920px; height: 1080px; transform-origin: center; padding: 36px 48px 32px; display: flex; flex-direction: column; gap: 26px;
+  background: radial-gradient(1200px 600px at 50% -10%, #173654 0%, var(--bg) 70%); }
+b { font-weight: 500; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+ul { list-style: none; }
+
+header { display: flex; align-items: center; justify-content: space-between; height: 170px; padding-bottom: 18px; border-bottom: 2px solid var(--line); }
+.side { width: 520px; }
+#shul { font-family: var(--display); font-weight: 900; font-size: 64px; color: var(--gold); line-height: 1.1; }
+#shul-sub { font-size: 26px; color: var(--muted); letter-spacing: .12em; direction: ltr; text-align: right; margin-top: 6px; }
+.clock { direction: ltr; display: flex; align-items: baseline; gap: 14px; font-variant-numeric: tabular-nums; }
+#clock { font-size: 150px; font-weight: 300; line-height: 1; letter-spacing: -.02em; }
+.clock .small { display: flex; flex-direction: column; font-size: 40px; color: var(--muted); line-height: 1.15; }
+#ampm { font-size: 28px; color: var(--gold); font-weight: 500; }
+.dates { text-align: left; }
+#weekday { font-size: 30px; color: var(--muted); }
+#hdate { font-family: var(--display); font-weight: 700; font-size: 58px; line-height: 1.2; }
+#gdate { font-size: 28px; color: var(--muted); direction: ltr; text-align: left; }
+
+main { flex: 1; display: grid; grid-template-columns: 590px 1fr 560px; gap: 26px; min-height: 0; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 28px; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+.col { display: flex; flex-direction: column; gap: 26px; min-height: 0; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1.2; color: var(--gold); padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.rows { flex: 1; display: flex; flex-direction: column; justify-content: space-around; }
+.rows li { display: flex; justify-content: space-between; align-items: baseline; font-size: 34px; line-height: 1.2; padding: 2px 14px; border-radius: 8px; }
+.rows li b { font-size: 37px; }
+.rows li.past { color: var(--muted); opacity: .6; }
+.rows li.next { background: var(--gold-soft); color: var(--gold); box-shadow: inset -5px 0 0 var(--gold); }
+.rows li.today { background: var(--gold-soft); color: var(--gold); }
+
+.shabbat { flex: none; align-items: center; text-align: center; border-color: var(--gold); padding: 14px 30px 18px; }
+.shabbat .eyebrow { font-size: 26px; color: var(--muted); letter-spacing: .1em; }
+#parsha { font-family: var(--display); font-weight: 900; font-size: 62px; line-height: 1.15; }
+#parsha-sub { font-size: 26px; color: var(--gold); min-height: 6px; }
+.pair { display: flex; gap: 70px; margin-top: 6px; }
+.pair div { display: flex; flex-direction: column; }
+.pair span { font-size: 28px; color: var(--muted); }
+.pair b { font-size: 62px; font-weight: 400; line-height: 1.1; }
+.prayers { flex: 1; }
+.alt { display: flex; flex-wrap: wrap; gap: 2px 22px; font-size: 22px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--line); }
+.alt strong { color: var(--gold); font-weight: 500; }
+.bdays { flex: 1.7; }
+.bdays li { font-size: 30px; }
+.bdays li em { font-style: normal; font-size: 21px; color: var(--muted); margin-right: 12px; }
+.bdays li.yz em { color: var(--gold); }
+.bdays li b { white-space: nowrap; flex: none; margin-right: 16px; font-size: 27px; direction: rtl; color: var(--muted); font-weight: 400; }
+.bdays li.today b { color: var(--gold); font-weight: 700; }
+.notice { flex: 1; }
+#announce { flex: 1; display: flex; align-items: center; font-size: 32px; line-height: 1.35; transition: opacity .5s; }
+#announce.fade { opacity: 0; }
+
+footer { height: 84px; display: flex; align-items: center; gap: 40px; padding: 0 30px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+footer > * { flex: none; }
+footer .label { font-family: var(--display); font-weight: 700; font-size: 32px; color: var(--gold); }
+#study { display: flex; gap: 46px; font-size: 30px; }
+#study i { font-style: normal; color: var(--muted); margin-left: 12px; }
+#study b { direction: rtl; }
+#today-note { flex: 1; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 28px; color: var(--gold); }
+#dedication { flex: none; font-family: var(--display); font-size: 28px; color: var(--text); }
+#dedication b { direction: ltr; font-weight: 700; color: var(--gold); }
+#demo { font-size: 20px; color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; padding: 2px 12px; }
+@media (prefers-reduced-motion: reduce) { #announce { transition: none; } }
+</style>
+</head>
+<body>
+<div id="stage">
+  <header>
+    <div class="side">
+      <div id="shul"></div>
+      <div id="shul-sub"></div>
+    </div>
+    <div class="clock"><span id="clock">--:--</span><span class="small"><span id="ampm"></span><span id="sec"></span></span></div>
+    <div class="side dates">
+      <div id="weekday"></div>
+      <div id="hdate"></div>
+      <div id="gdate"></div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>זמני היום</h2>
+      <ul class="rows" id="zmanim"></ul>
+    </section>
+
+    <div class="col">
+      <section class="shabbat">
+        <div class="eyebrow">שבת קודש</div>
+        <div id="parsha"></div>
+        <div id="parsha-sub"></div>
+        <div class="pair">
+          <div><span>הדלקת נרות</span><b id="candles"></b></div>
+          <div><span>צאת השבת</span><b id="havdalah"></b></div>
+        </div>
+      </section>
+      <section class="prayers">
+        <h2 id="prayers-title">תפילות</h2>
+        <ul class="rows" id="prayers"></ul>
+        <div class="alt"><strong id="prayers-alt-title"></strong><span id="prayers-alt" style="display:contents"></span></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="bdays">
+        <h2>אירועי הקהילה</h2>
+        <ul class="rows" id="birthdays"></ul>
+      </section>
+      <section class="notice">
+        <h2>הודעות</h2>
+        <div id="announce"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span class="label">לימוד יומי</span>
+    <div id="study"></div>
+    <span id="today-note"></span>
+    <span id="dedication"></span>
+    <span id="demo">נתוני דוגמה</span>
+  </footer>
+</div>
+<script src="lib/kosher-zmanim.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
