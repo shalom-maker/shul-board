@@ -5,6 +5,9 @@ window.BOARD = {
   shulName: 'Chabad of Davie',
   shulSub: 'Davie, Florida',
 
+  // פס חדשות (המקור הראשון ברשימה, והשני כגיבוי). כדי להסיר אותו: enabled: false
+  news: { enabled: true, label: 'חדשות מתפרצות מהארץ', rss: ['https://www.c14.co.il/feed', 'https://rss.walla.co.il/feed/22'], seconds: 4 },
+
   // הקדשה בתחתית הלוח
   dedication: { text: 'הלוח לזכות חברת', name: 'Noah & Paw' },
 

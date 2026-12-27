@@ -254,6 +254,48 @@
     setTimeout(function () { el.textContent = a[annIdx % a.length]; annIdx++; el.classList.remove('fade'); }, 500);
   }
 
+  // ---- פס חדשות (אפשר לכבות ב-data.js: news.enabled = false) ----
+  var headlines = [], newsIdx = 0;
+  function showNews(on) { $('stage').classList[on ? 'add' : 'remove']('has-news'); }
+  function nextHeadline() {
+    if (!headlines.length) return;
+    var el = $('headline');
+    el.classList.add('fade');
+    setTimeout(function () { el.textContent = headlines[newsIdx % headlines.length]; newsIdx++; el.classList.remove('fade'); }, 250);
+  }
+  function loadNews() {
+    var feeds = [].concat(B.news.rss);
+    var clean = function (list) { return list.map(function (t) { return String(t || '').replace(/\s+/g, ' ').trim(); }).filter(Boolean); };
+    var viaJson = function (url) {
+      return fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(url)).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (d) { if (!d.items || !d.items.length) throw 0; return d.items.map(function (i) { return i.title; }); });
+    };
+    var viaXml = function (url) {
+      return fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(url)).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+        .then(function (t) {
+          var doc = new DOMParser().parseFromString(t, 'text/xml');
+          var out = [].slice.call(doc.querySelectorAll('item > title')).map(function (n) { return n.textContent; });
+          if (!out.length) throw 0; return out;
+        });
+    };
+    var tryFeed = function (i) {
+      if (i >= feeds.length) return Promise.reject(0);
+      return viaJson(feeds[i]).catch(function () { return viaXml(feeds[i]); }).catch(function () { return tryFeed(i + 1); });
+    };
+    tryFeed(0).then(function (list) {
+      list = clean(list);
+      if (!list.length) return;
+      var first = !headlines.length;
+      headlines = list; showNews(true);
+      if (first) { $('headline').textContent = headlines[0]; newsIdx = 1; }
+    }).catch(function () { if (!headlines.length) showNews(false); });
+  }
+  if (B.news && B.news.enabled) {
+    $('news-label').textContent = B.news.label;
+    loadNews(); setInterval(loadNews, 10 * 60000);
+    setInterval(nextHeadline, (B.news.seconds || 4) * 1000);
+  }
+
   $('shul').textContent = B.shulName; $('shul-sub').textContent = B.shulSub || '';
   $('demo').style.display = B.demo ? '' : 'none';
   $('dedication').innerHTML = B.dedication ? esc(B.dedication.text) + ' <b>' + esc(B.dedication.name) + '</b>' : '';
